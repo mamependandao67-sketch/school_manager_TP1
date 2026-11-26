@@ -1,10 +1,7 @@
-from django.contrib import admin
 from django.urls import path
-from students.views import home, student_list, student_detail
+from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', home),
-    path('students/', student_list),
-    path('students/<int:id>/', student_detail),
+    path("", views.student_list, name="student_list"),
+    path("<int:id>/", views.student_detail, name="student_detail"),
 ]
