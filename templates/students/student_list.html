@@ -1,21 +1,25 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>Liste des élèves</title>
-</head>
-<body>
-    <h1>Liste des élèves</h1>
-    <a href="/">Retour à l'accueil</a>
-    <hr>
-    {% if students %}
-        <ul>
-        {% for student in students %}
-            <li>{{ student.first_name }} {{ student.last_name }} - {{ student.email }}</li>
-        {% endfor %}
-        </ul>
-    {% else %}
-        <p>Aucun élève pour le moment.</p>
-    {% endif %}
-</body>
-</html>
+{% extends "base.html" %}
+{% block content %}
+<h1>Liste des élèves</h1>
+
+<a href="{% url 'students:create' %}">Inscrire un étudiant</a>
+
+<form method="get">
+  <input type="text" name="q" value="{{ query }}" placeholder="Rechercher...">
+  <button type="submit">Rechercher</button>
+</form>
+
+{% if students %}
+  <ul>
+    {% for student in students %}
+      <li>
+        <a href="{% url 'students:detail' student.id %}">
+          {{ student.first_name }} {{ student.last_name }} - {{ student.email }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Aucun élève pour le moment.</p>
+{% endif %}
+{% endblock %}

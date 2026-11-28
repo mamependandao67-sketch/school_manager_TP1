@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ student.first_name }} {{ student.last_name }}</h1>
+<p>Classe : {{ student.classe }}</p>
+<p>Email : {{ student.email }}</p>
+<p>Téléphone : {{ student.phone }}</p>
+<p>Date de naissance : {{ student.birth_date }}</p>
+<p>Actif : {{ student.active }}</p>
+
+<p>
+  <a href="{% url 'students:update' student.id %}">Modifier</a>
+  ·
+  <a href="{% url 'students:delete' student.id %}">Supprimer</a>
+</p>
+<p><a href="{% url 'students:list' %}">Retour à la liste</a></p>
+{% endblock %}

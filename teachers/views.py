@@ -1,3 +1,16 @@
-from django.shortcuts import render
 
-# Create your views here.
+from django.contrib import messages
+from django.shortcuts import redirect, render
+from .forms import TeacherForm
+
+def teacher_create(request):
+    if request.method == "POST":
+        form = TeacherForm(request.POST)
+        if form.is_valid():
+            teacher = form.save()
+            messages.success(request, f"{teacher} a été ajouté(e).")
+            return redirect("home")
+    else:
+        form = TeacherForm()
+    context = {"form": form, "title": "Ajouter un enseignant"}
+    return render(request, "teachers/teacher_form.html", context)

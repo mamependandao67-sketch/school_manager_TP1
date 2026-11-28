@@ -25,3 +25,25 @@ def student_detail(request, id):
 def students_by_class(request, classe):
     students = Student.objects.filter(classe=classe)
     return render(request, "students/student_list.html", {"students": students, "classe": classe})
+
+def student_update(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Étudiant modifié.")
+            return redirect("students:detail", id=student.id)
+    else:
+        form = StudentForm(instance=student)
+    return render(request, "students/student_form.html",
+                  {"form": form, "title": "Modifier un étudiant"})
+
+def student_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+    if request.method == "POST":
+        student.delete()
+        messages.success(request, "Étudiant supprimé.")
+        return redirect("students:list")
+    return render(request, "students/student_confirm_delete.html",
+                  {"student": student})
