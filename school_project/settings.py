@@ -2,7 +2,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-change-me-pour-le-tp'
+SECRET_KEY = 'vdf-i=1fhp#scav!7_gi_6*_7r!6s-4#o+louv+8ndwgt)j-p@'
 DEBUG = True
 ALLOWED_HOSTS = []
 

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Liste des élèves</title>
+</head>
+<body>
+    <h1>Liste des élèves</h1>
+    <a href="/">Retour à l'accueil</a>
+    <hr>
+    {% if students %}
+        <ul>
+        {% for student in students %}
+            <li>{{ student.first_name }} {{ student.last_name }} - {{ student.email }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun élève pour le moment.</p>
+    {% endif %}
+</body>
+</html>
