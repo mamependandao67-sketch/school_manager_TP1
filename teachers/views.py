@@ -2,7 +2,7 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
 from .forms import TeacherForm
-
+from .models import Teacher
 def teacher_create(request):
     if request.method == "POST":
         form = TeacherForm(request.POST)
@@ -14,3 +14,7 @@ def teacher_create(request):
         form = TeacherForm()
     context = {"form": form, "title": "Ajouter un enseignant"}
     return render(request, "teachers/teacher_form.html", context)
+
+def teacher_list(request):
+    teachers = Teacher.objects.all()
+    return render(request, 'teachers/teacher_list.html', {'teachers': teachers})
